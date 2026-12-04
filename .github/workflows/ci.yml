@@ -1,0 +1,14 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: ["mergify/merge-queue/**"]
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "sha=$(git rev-parse HEAD)"; ls; cat app.txt 2>/dev/null || true
+          if grep -rq EVIL . --include=*.txt; then echo "EVIL found -> fail"; exit 1; fi
+          sleep 75
